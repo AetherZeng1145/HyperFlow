@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HyperFlow - Professional Wind Tunnel Simulator</title>
-    <!-- Tailwind CSS CDN for styling -->
+    <title>HyperFlow - 专业风洞模拟器</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
         }
         canvas {
-            background-color: #1a202c; /* Dark background */
+            background-color: #1a202c; /* 深色背景 */
             display: block;
             width: 100%;
             height: 100%;
@@ -54,93 +53,85 @@
 </head>
 <body class="bg-gray-900 text-gray-200 flex flex-col lg:flex-row h-screen p-4 overflow-hidden">
 
-    <!-- Sidebar for controls -->
     <div class="bg-gray-800 p-6 rounded-xl shadow-lg lg:w-80 flex-shrink-0 mb-4 lg:mb-0 lg:mr-4 overflow-y-auto">
         <h1 class="text-3xl font-bold mb-6 text-white text-center">HyperFlow</h1>
 
-        <!-- Model Selection -->
         <div class="mb-6">
-            <label for="model-select" class="block text-gray-400 mb-2">Select Model</label>
+            <label for="model-select" class="block text-gray-400 mb-2">选择模型</label>
             <select id="model-select" class="w-full p-2 bg-gray-700 rounded-lg border border-gray-600 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="Modern Airliner">Modern Airliner</option>
-                <option value="Sports Car">Sports Car</option>
-                <option value="Block">Block</option>
+                <option value="Modern Airliner">现代客机</option>
+                <option value="Sports Car">跑车</option>
+                <option value="Block">方块</option>
             </select>
         </div>
         
-        <!-- Simulation Sliders -->
-        <h2 class="text-xl font-semibold text-white mb-4">Simulation Controls</h2>
+        <h2 class="text-xl font-semibold text-white mb-4">模拟控制</h2>
         <div class="space-y-6">
             <div>
-                <label for="wind-speed" class="block text-gray-400 mb-1">Wind Speed: <span id="wind-speed-value">10.0</span> m/s</label>
+                <label for="wind-speed" class="block text-gray-400 mb-1">风速: <span id="wind-speed-value">10.0</span> m/s</label>
                 <input type="range" id="wind-speed" min="0" max="30" value="10" step="0.1" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
             </div>
             <div>
-                <label for="attitude-angle" class="block text-gray-400 mb-1">Attitude Angle: <span id="attitude-angle-value">0.0</span>°</label>
+                <label for="attitude-angle" class="block text-gray-400 mb-1">姿态角: <span id="attitude-angle-value">0.0</span>°</label>
                 <input type="range" id="attitude-angle" min="-30" max="30" value="0" step="0.1" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
             </div>
             <div>
-                <label for="particle-count" class="block text-gray-400 mb-1">Particle Count: <span id="particle-count-value">1000</span></label>
+                <label for="particle-count" class="block text-gray-400 mb-1">粒子数量: <span id="particle-count-value">1000</span></label>
                 <input type="range" id="particle-count" min="100" max="5000" value="1000" step="10" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
             </div>
             <div>
-                <label for="trail-length" class="block text-gray-400 mb-1">Trail Length: <span id="trail-length-value">50</span></label>
+                <label for="trail-length" class="block text-gray-400 mb-1">拖尾长度: <span id="trail-length-value">50</span></label>
                 <input type="range" id="trail-length" min="10" max="200" value="50" step="1" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
             </div>
         </div>
         
-        <!-- Aircraft Specific Controls -->
         <div id="aircraft-controls" class="mt-8 space-y-6 hidden">
-            <h2 class="text-xl font-semibold text-white mb-4">Aircraft Controls</h2>
+            <h2 class="text-xl font-semibold text-white mb-4">客机控制</h2>
             <div>
-                <label for="flaps-angle" class="block text-gray-400 mb-1">Flaps: <span id="flaps-angle-value">0.0</span>°</label>
+                <label for="flaps-angle" class="block text-gray-400 mb-1">襟翼: <span id="flaps-angle-value">0.0</span>°</label>
                 <input type="range" id="flaps-angle" min="0" max="30" value="0" step="0.1" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
             </div>
             <div>
-                <label for="spoilers-percent" class="block text-gray-400 mb-1">Spoilers: <span id="spoilers-percent-value">0.0</span>%</label>
+                <label for="spoilers-percent" class="block text-gray-400 mb-1">扰流板: <span id="spoilers-percent-value">0.0</span>%</label>
                 <input type="range" id="spoilers-percent" min="0" max="100" value="0" step="1" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
             </div>
             <div>
-                <label for="elevator-angle" class="block text-gray-400 mb-1">Elevator: <span id="elevator-angle-value">0.0</span>°</label>
+                <label for="elevator-angle" class="block text-gray-400 mb-1">升降舵: <span id="elevator-angle-value">0.0</span>°</label>
                 <input type="range" id="elevator-angle" min="-20" max="20" value="0" step="0.1" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
             </div>
             <div>
-                <label for="rudder-angle" class="block text-gray-400 mb-1">Rudder: <span id="rudder-angle-value">0.0</span>°</label>
+                <label for="rudder-angle" class="block text-gray-400 mb-1">方向舵: <span id="rudder-angle-value">0.0</span>°</label>
                 <input type="range" id="rudder-angle" min="-20" max="20" value="0" step="0.1" class="w-full h-2 bg-gray-600 rounded-lg appearance-none cursor-pointer">
             </div>
         </div>
     </div>
 
-    <!-- Main content area -->
     <div class="flex-grow flex flex-col rounded-xl shadow-lg bg-gray-800 p-4 relative overflow-hidden">
         <canvas id="wind-tunnel-canvas" class="flex-grow"></canvas>
         
-        <!-- Data and legend overlay -->
         <div class="absolute top-4 right-4 p-4 rounded-xl bg-gray-700 bg-opacity-70 shadow-lg text-sm text-gray-100">
-            <h2 class="font-bold text-lg mb-2 text-center">Wind Tunnel Data</h2>
+            <h2 class="font-bold text-lg mb-2 text-center">风洞数据</h2>
             <div id="data-panel" class="space-y-1">
-                <p>Model: <span id="data-model"></span></p>
-                <p>Wind Speed: <span id="data-wind-speed"></span> m/s</p>
-                <p>Lift: <span id="data-lift" class="text-green-400"></span> N</p>
-                <p>Drag: <span id="data-drag" class="text-red-400"></span> N</p>
-                <p>AoA: <span id="data-aoa" class="text-yellow-400"></span>°</p>
-                <p>Lift/Drag Ratio: <span id="data-ratio" class="text-cyan-400"></span></p>
+                <p>模型: <span id="data-model"></span></p>
+                <p>风速: <span id="data-wind-speed"></span> m/s</p>
+                <p>升力: <span id="data-lift" class="text-green-400"></span> N</p>
+                <p>阻力: <span id="data-drag" class="text-red-400"></span> N</p>
+                <p>攻角: <span id="data-aoa" class="text-yellow-400"></span>°</p>
+                <p>升阻比: <span id="data-ratio" class="text-cyan-400"></span></p>
             </div>
             <div class="mt-4 text-center">
-                <h3 class="font-bold text-base mb-2">Pressure Legend</h3>
+                <h3 class="font-bold text-base mb-2">压力图例</h3>
                 <div id="pressure-legend" class="w-24 h-48 mx-auto rounded-lg"></div>
                 <div class="flex justify-between w-24 mx-auto text-xs mt-1">
-                    <span>Low</span>
-                    <span>High</span>
+                    <span>低</span>
+                    <span>高</span>
                 </div>
             </div>
         </div>
 
-        <!-- Charts overlay -->
         <div class="absolute bottom-4 left-4 flex flex-col items-start space-y-4">
             <div class="p-4 rounded-xl bg-gray-700 bg-opacity-70 shadow-lg hidden" id="chart-container">
-                <!-- Charts will be drawn on a separate canvas here, or on the main canvas -->
-            </div>
+                </div>
         </div>
     </div>
 
@@ -294,12 +285,14 @@
                 }
 
                 draw(ctx, cameraAngle, wireframeOnly = false) {
+                    const combinedAngles = [this.angles[0] - cameraAngle[0], this.angles[1] - cameraAngle[1], this.angles[2]];
+                    
                     const projectedPoints = this.vertices.map(vertex => {
-                        let rotatedVertex = rotatePoint(vertex, this.angles);
+                        let rotatedVertex = rotatePoint(vertex, combinedAngles);
                         if (this.name === "Modern Airliner") {
                             rotatedVertex = this.applyControlSurfaces(rotatedVertex);
                         }
-                        const [x, y, z] = rotatePoint(vectorAdd(rotatedVertex, this.position), [-cameraAngle[0], -cameraAngle[1], 0]);
+                        const [x, y, z] = rotatedVertex;
                         const factor = 200 / (z + 5 + 0.001);
                         const px = width / 2 + x * factor;
                         const py = height / 2 - y * factor;
@@ -359,9 +352,9 @@
                     const cl = (this.characteristics.cl_base + this.characteristics.cl_alpha * calculatedAoA) * clModifier;
                     const cd = (this.characteristics.cd_base + this.characteristics.cd_alpha * calculatedAoA ** 2) * cdModifier;
                     
-                    const dynamicPressure = 0.5 * 1.225 * (windSpeed * 50) ** 2;
-                    const liftForce = dynamicPressure * cl;
-                    const dragForce = dynamicPressure * cd;
+                    const dynamicPressure = 0.5 * 1.225 * windSpeed  ** 2;
+                    const liftForce = dynamicPressure * cl * this.characteristics.area;
+                    const dragForce = dynamicPressure * cd * this.characteristics.area;
                     
                     return { lift: liftForce, drag: dragForce, aoa: calculatedAoA, cl, cd };
                 }
@@ -445,14 +438,15 @@
                 }
 
                 drawParticles(ctx, cameraAngle, model) {
+                    const combinedAngles = [model.angles[0] - cameraAngle[0], model.angles[1] - cameraAngle[1], model.angles[2]];
+
                     this.particles.forEach(particle => {
                         if (particle.trail.length < 2) return;
 
                         const projectedTrail = particle.trail.map(pos => {
-                            const rotatedPosRelativeToModel = rotatePoint(pos, [-model.angles[0], -model.angles[1], -model.angles[2]]);
-                            const yForColor = rotatedPosRelativeToModel[1];
-                            const cameraRotated = rotatePoint(pos, [-cameraAngle[0], -cameraAngle[1], 0]);
-                            const [x, y, z] = cameraRotated;
+                            const rotatedPos = rotatePoint(pos, combinedAngles);
+                            const yForColor = rotatedPos[1];
+                            const [x, y, z] = rotatedPos;
                             const factor = 200 / (z + 5 + 0.001);
                             const px = width / 2 + x * factor;
                             const py = height / 2 - y * factor;
@@ -509,10 +503,10 @@
                 ];
                 const characteristics = {
                     cl_base: 0.3, cl_alpha: 0.1, cd_base: 0.05,
-                    cd_alpha: 0.005, pressure_factor: 1.0
+                    cd_alpha: 0.005, pressure_factor: 1.0, area: 200
                 };
                 const model = new Model("Modern Airliner", vertices, edges, faces, [204, 51, 51], characteristics);
-                model.angles[1] = 180;
+                model.angles[1] = 0;
                 return model;
             };
 
@@ -591,11 +585,46 @@
 
             let currentModel = models[modelSelect.value];
             const windTunnel = new WindTunnel();
+            let cameraAngle = [10, -45, 0]; // 初始相机角度
+
+            // Add mouse drag to control camera angle
+            let isDragging = false;
+            let lastMouseX = 0;
+            let lastMouseY = 0;
+
+            canvas.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
+            });
+
+            canvas.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            canvas.addEventListener('mouseout', () => {
+                isDragging = false;
+            });
+
+            canvas.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const deltaX = e.clientX - lastMouseX;
+                const deltaY = e.clientY - lastMouseY;
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
+
+                // Adjust camera rotation speed
+                cameraAngle[1] += deltaX * 0.5;
+                cameraAngle[0] += deltaY * 0.5;
+                
+                // Clamp camera vertical angle to prevent flipping
+                cameraAngle[0] = Math.max(-90, Math.min(90, cameraAngle[0]));
+            });
 
             // Handle UI events
             modelSelect.addEventListener('change', () => {
                 currentModel = models[modelSelect.value];
-                currentModel.angles[1] = 180;
+                currentModel.angles = [0, 0, 0]; // 重置模型角度
                 windTunnel.particles = [];
                 // Show/hide aircraft-specific controls
                 if (modelSelect.value === "Modern Airliner") {
@@ -607,112 +636,83 @@
 
             windSpeedSlider.addEventListener('input', (e) => {
                 windTunnel.windSpeed = parseFloat(e.target.value);
-                windSpeedValueSpan.textContent = e.target.value;
+                windSpeedValueSpan.textContent = windTunnel.windSpeed.toFixed(1);
             });
+
             attitudeAngleSlider.addEventListener('input', (e) => {
-                currentModel.angles[2] = parseFloat(e.target.value);
+                currentModel.angles[0] = -parseFloat(e.target.value); // Yaw/Pitch control
+                currentModel.angles[2] = parseFloat(e.target.value); // Roll control
                 attitudeAngleValueSpan.textContent = e.target.value;
             });
+
             particleCountSlider.addEventListener('input', (e) => {
-                windTunnel.maxParticles = parseInt(e.target.value, 10);
-                particleCountValueSpan.textContent = e.target.value;
+                windTunnel.maxParticles = parseInt(e.target.value);
+                particleCountValueSpan.textContent = windTunnel.maxParticles;
             });
+
             trailLengthSlider.addEventListener('input', (e) => {
-                windTunnel.trailLength = parseInt(e.target.value, 10);
-                trailLengthValueSpan.textContent = e.target.value;
+                windTunnel.trailLength = parseInt(e.target.value);
+                trailLengthValueSpan.textContent = windTunnel.trailLength;
             });
+
             flapsSlider.addEventListener('input', (e) => {
                 currentModel.control_surfaces.flaps = parseFloat(e.target.value);
-                flapsValueSpan.textContent = e.target.value;
+                flapsValueSpan.textContent = currentModel.control_surfaces.flaps.toFixed(1);
             });
+
             spoilersSlider.addEventListener('input', (e) => {
                 currentModel.control_surfaces.spoilers = parseFloat(e.target.value);
-                spoilersValueSpan.textContent = e.target.value;
+                spoilersValueSpan.textContent = currentModel.control_surfaces.spoilers.toFixed(1);
             });
+
             elevatorSlider.addEventListener('input', (e) => {
                 currentModel.control_surfaces.elevator = parseFloat(e.target.value);
-                elevatorValueSpan.textContent = e.target.value;
+                elevatorValueSpan.textContent = currentModel.control_surfaces.elevator.toFixed(1);
             });
+
             rudderSlider.addEventListener('input', (e) => {
                 currentModel.control_surfaces.rudder = parseFloat(e.target.value);
-                rudderValueSpan.textContent = e.target.value;
+                rudderValueSpan.textContent = currentModel.control_surfaces.rudder.toFixed(1);
             });
-
-            let isDragging = false;
-            let lastMouseX = 0, lastMouseY = 0;
-            canvas.addEventListener('mousedown', (e) => {
-                isDragging = true;
-                lastMouseX = e.clientX;
-                lastMouseY = e.clientY;
-            });
-            canvas.addEventListener('mousemove', (e) => {
-                if (isDragging) {
-                    const dx = e.clientX - lastMouseX;
-                    const dy = e.clientY - lastMouseY;
-                    currentModel.angles[1] += dx * 0.5;
-                    currentModel.angles[0] += dy * 0.5;
-                    lastMouseX = e.clientX;
-                    lastMouseY = e.clientY;
-                }
-            });
-            canvas.addEventListener('mouseup', () => {
-                isDragging = false;
-            });
-
-            // Drawing functions
-            const drawPressureLegend = () => {
-                const legendDiv = document.getElementById('pressure-legend');
-                legendDiv.innerHTML = ''; // Clear previous content
-                for (let i = 0; i < 100; i++) {
-                    const pressureRatio = i / 100.0;
-                    const r = Math.floor(255 * pressureRatio);
-                    const b = Math.floor(255 * (1 - pressureRatio));
-                    const g = Math.floor(255 * 0.2);
-                    const colorDiv = document.createElement('div');
-                    colorDiv.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
-                    colorDiv.style.height = '1%';
-                    legendDiv.appendChild(colorDiv);
-                }
-            };
-            drawPressureLegend();
 
             const updateDataPanel = () => {
+                const ratio = windTunnel.dragForce === 0 ? "∞" : (windTunnel.liftForce / windTunnel.dragForce).toFixed(2);
                 dataModelSpan.textContent = currentModel.name;
-                dataWindSpeedSpan.textContent = windTunnel.windSpeed.toFixed(1);
-                dataLiftSpan.textContent = windTunnel.liftForce.toFixed(1);
-                dataDragSpan.textContent = windTunnel.dragForce.toFixed(1);
-                dataAoASpan.textContent = windTunnel.aoa.toFixed(1);
-                dataRatioSpan.textContent = windTunnel.dragForce > 0 ? (windTunnel.liftForce / windTunnel.dragForce).toFixed(2) : "N/A";
+                dataWindSpeedSpan.textContent = (windTunnel.windSpeed * 50).toFixed(1);
+                dataLiftSpan.textContent = windTunnel.liftForce.toFixed(2);
+                dataDragSpan.textContent = windTunnel.dragForce.toFixed(2);
+                dataAoASpan.textContent = currentModel.angles[0].toFixed(1);
+                dataRatioSpan.textContent = ratio;
             };
 
-            // Main animation loop
+            const drawPressureLegend = () => {
+                const legend = document.getElementById('pressure-legend');
+                const gradient = `linear-gradient(to top, rgb(0, 0, 255), rgb(255, 0, 0))`;
+                legend.style.background = gradient;
+            };
+
             const animate = () => {
                 ctx.clearRect(0, 0, width, height);
-                
-                // Draw background gradient
-                const gradient = ctx.createLinearGradient(0, 0, width, height);
-                gradient.addColorStop(0, '#1a202c');
-                gradient.addColorStop(1, '#2d3748');
-                ctx.fillStyle = gradient;
-                ctx.fillRect(0, 0, width, height);
 
-                // Update and draw
                 windTunnel.updateParticles(currentModel);
-                windTunnel.drawParticles(ctx, currentModel.angles, currentModel);
-                currentModel.draw(ctx, currentModel.angles);
-                
+                windTunnel.drawParticles(ctx, cameraAngle, currentModel);
+                currentModel.draw(ctx, cameraAngle);
                 updateDataPanel();
+                drawPressureLegend();
+
                 requestAnimationFrame(animate);
             };
 
-            // Initial setup
-            if (modelSelect.value === "Modern Airliner") {
-                aircraftControls.classList.remove('hidden');
-            } else {
-                aircraftControls.classList.add('hidden');
-            }
-            resizeCanvas();
             animate();
+
+            // Initial UI update
+            windSpeedValueSpan.textContent = windTunnel.windSpeed.toFixed(1);
+            attitudeAngleValueSpan.textContent = currentModel.angles[0].toFixed(1);
+            particleCountValueSpan.textContent = windTunnel.maxParticles;
+            trailLengthValueSpan.textContent = windTunnel.trailLength;
+            
+            updateDataPanel();
+            drawPressureLegend();
         });
     </script>
 </body>
